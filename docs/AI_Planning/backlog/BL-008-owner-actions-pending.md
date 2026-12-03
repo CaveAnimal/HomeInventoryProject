@@ -28,7 +28,13 @@ Not waiting on the owner's action, but on the owner's go-ahead to run them:
 - [x] QW-6 scheduled run: 2026-11-29 03:00 task result 0; log `SKIPPED no changes` then `OFFSITE already present`.
 - [ ] **QW-6 acceptance check** still open: a restore with the real key on a second computer (a restore with the real key from the USB on this PC passed 2026-11-27).
 - [x] **SP-3** done 2026-12-03: recommends HTML + headless Edge (PD-7). **Owner: approve or reject PD-7.**
-- [ ] **SP-7** (household hardware, before WS-4/WS-9).
+- [ ] **SP-7** (household hardware): first run done 2026-12-03 but confounded (see §5); rerun after §5 is fixed.
+
+## 5. Two Bonsai servers are running at once (found 2026-12-03) — important
+Two `llama-server.exe` processes (PIDs 22864 and 28192 on 2026-12-03) are **both listening on 127.0.0.1:1080**, each holding a copy of Bonsai 27B (about 11 GB and 15 GB of memory committed, sharing the 12 GB GPU). Effect: photo detection took a median **65 s per photo** instead of the ~7 s the code expects, one photo timed out, and the PC had little free memory. `startup.log` shows only one start after the 12/01 reboot, so the second copy comes from another launcher (a scheduled task or service running as SYSTEM, which the agent can't see or stop).
+- [ ] Open Task Manager as administrator → Details, sort by name, find the two `llama-server.exe`; or in an admin PowerShell run `Get-CimInstance Win32_Process -Filter "Name='llama-server.exe'" | Select ProcessId,ParentProcessId,CreationDate,CommandLine`.
+- [ ] Find what starts the second one (Task Scheduler Library, or another startup script) and disable it, keeping only `start_bonsai.cmd`'s copy.
+- [ ] Restart, then tell the agent: it will check there's one server and rerun SP-7.
 
 ## Revisit when
 The owner has a few minutes for items 1–3 (item 1 first), or gives the go-ahead for item 4.
