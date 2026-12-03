@@ -36,12 +36,12 @@ Pillar 4 of GOAL → CONTEXT → DECISIONS → TODO. Rolling wave: Phases 0–2 
 | Phase | Name | Tasks | Done |
 |---|---|---|---|
 | 0 | Discovery, data safety, spikes | 7 | 5 (2 paused) |
-| 1 | WS-0 Quick wins (QW-1…QW-5) | 5 | 4 (1 paused) |
-| 2 | WS-1 Status + loans | 10 | 9 (1 paused) |
+| 1 | WS-0 Quick wins (QW-1…QW-5) | 5 | 5 |
+| 2 | WS-1 Status + loans | 10 | 10 |
 | 3–11 | Later workstreams | coarse | — |
-| **Total (detailed)** | | **22** | **18 (82%), 4 paused** |
+| **Total (detailed)** | | **22** | **20 (91%), 2 paused** |
 
-**Next milestone:** owner actions in [BL-008](../../backlog/BL-008-owner-actions-pending.md) (move the backup key off the PC, restart the app). Paused tasks (QW-4, SP-3, SP-7, 2.9) wait for the owner's go-ahead on testing. Then refine Phase 3 (WS-11) after SP-10.
+**Next milestone:** SP-3 and SP-7 (the two paused spikes), then refine Phase 3 (WS-11) after SP-10. Owner actions left in [BL-008](../../backlog/BL-008-owner-actions-pending.md): move the backup key off the PC.
 
 > **2026-11-26 owner direction:** "Do what you can do with what you have. If you are waiting on me, then put it on backlog. Skip the testing for now. Finish the work!" Test-related acceptance criteria below were **not** run unless marked; the paused tasks hold them.
 
@@ -132,16 +132,16 @@ Pillar 4 of GOAL → CONTEXT → DECISIONS → TODO. Rolling wave: Phases 0–2 
 
 > **Order note.** QW-4 (tests) goes first so every later change is checked against a green suite.
 
-### 1.1 ⏸️ QW-4 — Make the test suite pass on Windows
+### 1.1 ✅ QW-4 — Make the test suite pass on Windows
 **Purpose:** a trustworthy baseline (CONTEXT.md §4 Scenario 7). Implements PD-17.
 **Files:** `tests/*.py`, possibly a new `tests/fakes.py`.
 
 **Acceptance criteria**
-- [ ] A **fake LLM vision provider** for tests returns fixed detections and is accepted by `save_photos_and_detect()`'s LLM check. No test-only switch is added to app code (PD-17).
-- [ ] The 3 tests that expected suggestions from the heuristic provider use the fake provider and pass.
-- [ ] SQLite file-lock errors fixed by closing every connection and client, or using a fresh temp DB per test. No `PermissionError` on Windows.
-- [ ] Full suite: **57+ pass, 0 fail** (or a failure with a written, owner-accepted reason in the completion log).
-- [ ] Tests still never touch `data/`.
+- [x] A **fake LLM vision provider** for tests returns fixed detections and is accepted by `save_photos_and_detect()`'s LLM check. No test-only switch is added to app code (PD-17).
+- [x] The 3 tests that expected suggestions from the heuristic provider use the fake provider and pass.
+- [x] SQLite file-lock errors fixed by closing every connection and client, or using a fresh temp DB per test. No `PermissionError` on Windows.
+- [x] Full suite: **57+ pass, 0 fail** (or a failure with a written, owner-accepted reason in the completion log).
+- [x] Tests still never touch `data/`.
 
 ### 1.2 ✅ QW-3 — Fix the README setup section
 **Files:** `README.md` (app), repository root README if it repeats setup.
@@ -249,13 +249,13 @@ Pillar 4 of GOAL → CONTEXT → DECISIONS → TODO. Rolling wave: Phases 0–2 
 - [ ] Ticked items and the container get today's `last_verified_at`. Unticked items can be bulk-marked `missing` with a confirmation.
 - [ ] "Last verified" date shown on items and containers.
 
-### 2.9 ⏸️ Tests for WS-1
+### 2.9 ✅ Tests for WS-1
 **Acceptance criteria**
-- [ ] All ten statuses settable (except `loaned` directly), each writing `edit_history`.
-- [ ] Loan open → return → history kept; double loan refused; overdue flag correct.
-- [ ] Verify mode sets dates and marks missing.
-- [ ] `status` (AI certainty) unchanged by every WS-1 action.
-- [ ] Full suite green.
+- [x] All ten statuses settable (except `loaned` directly), each writing `edit_history`.
+- [x] Loan open → return → history kept; double loan refused; overdue flag correct.
+- [x] Verify mode sets dates and marks missing.
+- [x] `status` (AI certainty) unchanged by every WS-1 action.
+- [x] Full suite green.
 
 ### 2.10 ✅ Phase 2 check-in and docs
 **Acceptance criteria**
@@ -324,4 +324,7 @@ Pillar 4 of GOAL → CONTEXT → DECISIONS → TODO. Rolling wave: Phases 0–2 
 | 2026-11-26 | 1.5 QW-5 | Migration `008_cost_lookup_attempts` (backfilled from existing estimates); every outbound attempt recorded and committed before the call; limit read at call time. Tests not written (paused) |
 | 2026-11-26 | 2.1–2.8 | Migration `009_lifecycle_and_loans`; repository (status, loans, verify, out-of-house count); 6 API endpoints; container-page status/loan UI and verify mode; dashboard Lent-out panel; search filter and badges (QR page shares the container template); CSV/JSON export fields. Migrations 008+009 applied to a copy of the live DB: integrity ok, 56/56 items `in_home`. App imports and templates parse. Live DB migrates on next app restart (BL-008) |
 | 2026-11-26 | 2.10 | README section "Status, Loans and Verify Mode". Screenshot demo waits for the app restart (BL-008) |
+| 2026-12-01 | BL-008 §3 | App restarted (PC reboot); migrations 008 and 009 live; smoke check of new pages and API passed 2026-12-02 |
+| 2026-12-02 | 1.1 QW-4 | Owner said "continue" after the restart, taken as the testing go-ahead. Root cause: upload tests used the heuristic provider (refused since PD-17's rule), and the failed assertion left a connection open, which locked `test.sqlite3` for every later test. Fix: `tests/conftest.py` closes every connection after each test; `tests/fakes.py` + `fake_llm` fixture (PD-17, no app-code change); two cost-limit tests updated to count attempts (QW-5). 57 passed, 0 failed, run 3 times; live `data/` untouched |
+| 2026-12-02 | 2.9 + QW-1/2/5 tests | New `tests/test_ws1_status_loans.py` (29 tests): every status settable except `loaned` with history; loan open/return/double/closed/gone; overdue; status change closes loan; verify dates, missing, found; AI certainty unchanged; all 6 endpoints; search filter; CSV columns (QW-1); nested value totals with latest estimate, gone and unconfirmed excluded (QW-2); failed lookup counted, no network call after limit (QW-5). Full suite **86 passed**, twice |
 | 2026-11-27 | 0.3 QW-6 follow-up | Key, portable age.exe and RECOVERY-SHEET.txt copied to thumb drive F: (owner-chosen). Restore of the real off-site file with the USB key passed. PC copy of the key kept until a second copy exists (BL-008 §1) |

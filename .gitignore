@@ -15,3 +15,6 @@ outputs/home-inventory-app/test-data/fake.jpg
 
 # age private keys for backups (QW-6). Never commit: they decrypt every backup.
 *.agekey
+
+# Test database and files (tests/conftest.py)
+outputs/home-inventory-app/test-data/

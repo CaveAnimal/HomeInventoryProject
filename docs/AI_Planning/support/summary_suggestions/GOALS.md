@@ -148,7 +148,7 @@ Each workstream uses the framework's GOAL template sections. A workstream marked
 - [x] QW-1: The CSV export includes `category`, `container_path` and the latest estimated cost with its date (`export.csv`). Existing columns keep their order, and new columns are appended.
 - [x] QW-2: The container detail page and the dashboard show **total estimated value** (sum of latest estimate × quantity for confirmed items). Child containers roll up into their parent, and the number of unestimated items is shown next to the total.
 - [x] QW-3: The app README setup section reflects the current path, port 1800 and `start.ps1` usage.
-- [ ] QW-4: The SQLite file-lock teardown failures in tests are fixed on Windows. The suite runs with only failures that have a written, accepted reason, or none at all.
+- [x] QW-4: The SQLite file-lock teardown failures in tests are fixed on Windows. The suite runs with only failures that have a written, accepted reason, or none at all.
 - [x] QW-5: Failed cost lookups (outbound attempts) count toward `COST_LOOKUP_MONTHLY_LIMIT`, closing the accepted gap from cost_of_replacement.
 - [x] QW-6: `backup-data.ps1` can copy each snapshot to an off-site destination (configurable path, for example a OneDrive-synced folder or the NAS), and logs whether that copy succeeded. *Interim measure for the owner's install. The off-site copy must be encrypted, using the PD-12 engine if SP-9 has concluded, otherwise an encrypted archive. WS-10 replaces this script.*
 
@@ -193,7 +193,7 @@ Each workstream uses the framework's GOAL template sections. A workstream marked
 - [x] Items and containers have a **last verified** date.
 - [x] **Verify mode:** from a container page (or its QR scan), the user ticks items still present. Ticked items get `last_verified` set to today. Unticked items can be bulk-marked `missing`.
 - [x] All status, loan and verification changes are written to `edit_history`.
-- [ ] Tests cover all ten statuses, status transitions, loan open/close, overdue calculation and verify mode.
+- [x] Tests cover all ten statuses, status transitions, loan open/close, overdue calculation and verify mode.
 
 **In Scope:** status field, loans table, Lent-out panel, status in search, QR page and exports, last-verified date, verify mode.
 **Out of Scope:** ❌ email/SMS reminders to borrowers; ❌ borrower accounts or logins; 📦 barcode check-in/out → [BL-005](../../backlog/BL-005-barcode-check-in-out.md).

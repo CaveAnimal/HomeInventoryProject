@@ -23,8 +23,8 @@ The age private key that decrypts the off-site backups is at `%USERPROFILE%\.hom
 
 ## 4. Decisions deferred by "skip the testing for now" (2026-11-26)
 Not waiting on the owner's action, but on the owner's go-ahead to run them:
-- [ ] **QW-4** (TODO 1.1): fix the 6 failing tests (PD-17: fake LLM provider; close SQLite connections).
-- [ ] **WS-1 tests** (TODO 2.9).
+- [x] **QW-4** (TODO 1.1): done 2026-12-02, suite green.
+- [x] **WS-1 tests** (TODO 2.9): done 2026-12-02, 86 tests pass.
 - [x] QW-6 scheduled run: 2026-11-29 03:00 task result 0; log `SKIPPED no changes` then `OFFSITE already present`.
 - [ ] **QW-6 acceptance check** still open: a restore with the real key on a second computer (a restore with the real key from the USB on this PC passed 2026-11-27).
 - [ ] **SP-3** (PDF approach, before WS-3) and **SP-7** (household hardware, before WS-4/WS-9).
