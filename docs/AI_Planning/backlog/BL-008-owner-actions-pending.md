@@ -18,7 +18,7 @@ The age private key that decrypts the off-site backups is at `%USERPROFILE%\.hom
 - [ ] On onedrive.com, check `HomeInventoryBackups` contains `20261123-152641.tar.age` (46.9 MB).
 
 ## 3. Restart the app to apply the new code (Phase 1 and 2)
-- [ ] Run `stop.ps1` then `start.ps1` (or restart the PC). The app runs under an account the agent can't restart.
+- [x] Done 2026-12-01 by a PC restart (the app starts at boot under the system account). Checked 2026-12-02: migrations 008 and 009 applied, integrity ok, 56/56 items `in_home`; dashboard value and Lent-out panel, status filter, loans API, 20-column CSV and container verify/status controls all respond.
 - On start, migrations `008_cost_lookup_attempts` and `009_lifecycle_and_loans` apply to the live database. Both are additive and were checked on a copy (all 56 items become "In home"; integrity `ok`). A backup of the current data exists on `D:` and in OneDrive.
 
 ## 4. Decisions deferred by "skip the testing for now" (2026-11-26)
