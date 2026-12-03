@@ -11,7 +11,7 @@ The age private key that decrypts the off-site backups is at `%USERPROFILE%\.hom
 - ⚠️ **2026-11-28: the thumb drive corrupted two of its files overnight** (`backup-offsite.recipient` and `age-LICENSE.txt` read back as all `FF` bytes). The key, `age.exe` and the sheet were intact. Both files were rewritten, `RECOVERY-SHEET.md` added, the drive flushed, and all six files verified against the PC originals. **Treat this stick as unreliable:** always use "Eject" before unplugging, and make the second copy on a different, good-quality drive (or the printed sheet).
 - [ ] Print `F:\HomeInventoryRecovery\RECOVERY-SHEET.txt` (or `.md`) (key line, backup locations, step-by-step restore). Keep it with insurance papers.
 - [ ] Put a second copy of the key (or the printed sheet) somewhere safe away from home.
-- [ ] Then delete the copy on the PC (`%USERPROFILE%\.home-inventory-keys`). **Kept on purpose until a second copy exists:** with the PC copy gone, one thumb drive would be the only copy, and losing it would make every off-site backup unreadable. The backup task does not need the private key.
+- [x] Copy on the PC deleted 2026-12-02 (owner deleted it; agent removed it from the Recycle Bin and removed the empty folder; no `.agekey` left in the user profile). Before that, the USB key decrypted the latest OneDrive backup (34 entries, database present).
 - **Why:** until then, someone with access to this PC could decrypt the off-site backups. Without any copy, the backups can't be restored.
 
 ## 2. Confirm the off-site file reached OneDrive (QW-6)
