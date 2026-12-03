@@ -43,7 +43,7 @@ def test_create_search_and_move_item():
     conn.close()
 
 
-def test_http_create_box_generates_qr_and_suggestions():
+def test_http_create_box_generates_qr_and_suggestions(fake_llm):
     reset_db()
     client = TestClient(app)
     response = client.post(
