@@ -35,13 +35,13 @@ Pillar 4 of GOAL → CONTEXT → DECISIONS → TODO. Rolling wave: Phases 0–2 
 
 | Phase | Name | Tasks | Done |
 |---|---|---|---|
-| 0 | Discovery, data safety, spikes | 7 | 5 (2 paused) |
+| 0 | Discovery, data safety, spikes | 7 | 6 (1 paused) |
 | 1 | WS-0 Quick wins (QW-1…QW-5) | 5 | 5 |
 | 2 | WS-1 Status + loans | 10 | 10 |
 | 3–11 | Later workstreams | coarse | — |
-| **Total (detailed)** | | **22** | **20 (91%), 2 paused** |
+| **Total (detailed)** | | **22** | **21 (95%), 1 paused** |
 
-**Next milestone:** SP-3 and SP-7 (the two paused spikes), then refine Phase 3 (WS-11) after SP-10. Owner actions left in [BL-008](../../backlog/BL-008-owner-actions-pending.md): move the backup key off the PC.
+**Next milestone:** owner approval of PD-7 (SP-3 recommends HTML + headless Edge); SP-7 (the last paused spike), then refine Phase 3 (WS-11) after SP-10. Owner actions left in [BL-008](../../backlog/BL-008-owner-actions-pending.md): move the backup key off the PC.
 
 > **2026-11-26 owner direction:** "Do what you can do with what you have. If you are waiting on me, then put it on backlog. Skip the testing for now. Finish the work!" Test-related acceptance criteria below were **not** run unless marked; the paused tasks hold them.
 
@@ -99,14 +99,14 @@ Pillar 4 of GOAL → CONTEXT → DECISIONS → TODO. Rolling wave: Phases 0–2 
 - [ ] Findings and a recommended backfill rule recorded in DECISIONS.md §4 (validation log).
 - [ ] Live `data/` not opened for writing.
 
-### 0.5 ⏸️ SP-3 — Which local PDF approach works on this PC? (2 h)
+### 0.5 ✅ SP-3 — Which local PDF approach works on this PC? (2 h)
 **Purpose:** decides PD-7 before WS-3.
 **Method:** render the same sample (cover page, a 100-row table, 50 photo thumbnails from `test-data` or generated images) with (a) HTML + headless Edge/Chrome print-to-PDF, (b) WeasyPrint, (c) ReportLab. No cloud service.
 
 **Acceptance criteria**
-- [ ] For each: install effort on Windows (extra native libraries?), render time, output quality, license, and whether it can ship in an installer (WS-9).
-- [ ] One approach recommended; PD-7 set to ACCEPTED (with owner approval) or left PROPOSED with the reason.
-- [ ] Sample PDFs kept outside the repo, or in `work/` if the owner wants them.
+- [x] For each: install effort on Windows (extra native libraries?), render time, output quality, license, and whether it can ship in an installer (WS-9).
+- [x] One approach recommended; PD-7 set to ACCEPTED (with owner approval) or left PROPOSED with the reason.
+- [x] Sample PDFs kept outside the repo, or in `work/` if the owner wants them.
 
 ### 0.6 ⏸️ SP-7 — Can a typical household PC run the vision model? (3 h)
 **Purpose:** tests PD-9 assumption 1, the biggest risk to the licensing model.
@@ -327,4 +327,5 @@ Pillar 4 of GOAL → CONTEXT → DECISIONS → TODO. Rolling wave: Phases 0–2 
 | 2026-12-01 | BL-008 §3 | App restarted (PC reboot); migrations 008 and 009 live; smoke check of new pages and API passed 2026-12-02 |
 | 2026-12-02 | 1.1 QW-4 | Owner said "continue" after the restart, taken as the testing go-ahead. Root cause: upload tests used the heuristic provider (refused since PD-17's rule), and the failed assertion left a connection open, which locked `test.sqlite3` for every later test. Fix: `tests/conftest.py` closes every connection after each test; `tests/fakes.py` + `fake_llm` fixture (PD-17, no app-code change); two cost-limit tests updated to count attempts (QW-5). 57 passed, 0 failed, run 3 times; live `data/` untouched |
 | 2026-12-02 | 2.9 + QW-1/2/5 tests | New `tests/test_ws1_status_loans.py` (29 tests): every status settable except `loaned` with history; loan open/return/double/closed/gone; overdue; status change closes loan; verify dates, missing, found; AI certainty unchanged; all 6 endpoints; search filter; CSV columns (QW-1); nested value totals with latest estimate, gone and unconfirmed excluded (QW-2); failed lookup counted, no network call after limit (QW-5). Full suite **86 passed**, twice |
+| 2026-12-03 | 0.5 SP-3 | Edge, Chrome, WeasyPrint and ReportLab rendered the same sample (cover, 100-row table, 50 thumbnails), 3 runs each. Edge 0.97 s / 952 KB, Chrome 0.65 s, ReportLab 0.25 s / 828 KB, WeasyPrint failed (needs GTK). Recommendation HTML + headless Edge with ReportLab fallback; PD-7 left PROPOSED for owner approval. Sample PDFs kept outside the repo (agent scratchpad `sp3/out`) |
 | 2026-11-27 | 0.3 QW-6 follow-up | Key, portable age.exe and RECOVERY-SHEET.txt copied to thumb drive F: (owner-chosen). Restore of the real off-site file with the USB key passed. PC copy of the key kept until a second copy exists (BL-008 §1) |

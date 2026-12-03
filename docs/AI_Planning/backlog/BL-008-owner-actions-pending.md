@@ -27,7 +27,8 @@ Not waiting on the owner's action, but on the owner's go-ahead to run them:
 - [x] **WS-1 tests** (TODO 2.9): done 2026-12-02, 86 tests pass.
 - [x] QW-6 scheduled run: 2026-11-29 03:00 task result 0; log `SKIPPED no changes` then `OFFSITE already present`.
 - [ ] **QW-6 acceptance check** still open: a restore with the real key on a second computer (a restore with the real key from the USB on this PC passed 2026-11-27).
-- [ ] **SP-3** (PDF approach, before WS-3) and **SP-7** (household hardware, before WS-4/WS-9).
+- [x] **SP-3** done 2026-12-03: recommends HTML + headless Edge (PD-7). **Owner: approve or reject PD-7.**
+- [ ] **SP-7** (household hardware, before WS-4/WS-9).
 
 ## Revisit when
 The owner has a few minutes for items 1–3 (item 1 first), or gives the go-ahead for item 4.

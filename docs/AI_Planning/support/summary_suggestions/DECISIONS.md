@@ -44,7 +44,7 @@ Approved by the owner on 2026-11-26. "ACCEPTED" rows are in effect; "PROPOSED" r
 | PD-4 | Portable QR label scheme | PROPOSED | Refined with WS-4 |
 | PD-5 | Share links | WITHDRAWN | Moved to BL-001 by owner |
 | PD-6 | Disposition separate from lifecycle | ACCEPTED | Low risk; keeps WS-1 and WS-5 independent |
-| PD-7 | PDF rendering approach | PROPOSED | Waits on SP-3 |
+| PD-7 | PDF rendering approach | PROPOSED (SP-3 done; recommends HTML + headless Edge) | Owner approval |
 | PD-8 | Simple local accounts | ACCEPTED | Follows from local-first and no SaaS |
 | PD-9 | Business model: licensed, self-run software | **ACCEPTED** | Confirmed by owner 2026-11-26 |
 | PD-10 | Offline license, no phone-home | ACCEPTED | Follows from LV-D-001; details refined in WS-9 |
@@ -110,9 +110,28 @@ Approved by the owner on 2026-11-26. "ACCEPTED" rows are in effect; "PROPOSED" r
 
 ### PD-7 — Report rendering approach
 
-- **Date:** 2026-11-24 · **Status:** PROPOSED (decided by SP-3) · **Blocks:** WS-3
+- **Date:** 2026-11-24 (candidates), 2026-12-03 (SP-3 result) · **Status:** PROPOSED, **recommended: HTML + headless Edge**, waiting for owner approval · **Blocks:** WS-3
 - **Candidates:** HTML + browser print-to-PDF, WeasyPrint, ReportLab.
 - **Constraint:** renders locally on Windows with no cloud service (LV-D-001); handles photo thumbnails and long tables.
+- **SP-3 result (2026-12-03, this PC).** Same sample for each: cover page, 100-row table, 50 photo thumbnails (480 px, from 2,400 px working copies), Letter size. Three runs each, launched from Python.
+
+  | Approach | Works on Windows out of the box? | Install effort | Time (3 runs) | Output | Quality | License | In an installer (WS-9) |
+  |---|---|---|---|---|---|---|---|
+  | **HTML + headless Edge** (`msedge --headless=new --print-to-pdf`) | ✅ | **None**: Edge ships with Windows 10/11 | 0.97–0.98 s | 9 pages, 952 KB | Best: reuses Jinja/CSS; table header repeats on every page; "Page X of Y" via CSS `@page`; Segoe UI | Uses the installed Edge; nothing to ship | Nothing to bundle |
+  | HTML + headless Chrome | ✅ (if installed) | Chrome must be installed | 0.64–0.67 s | identical to Edge | Same as Edge | Same | Can't rely on it being present |
+  | WeasyPrint 70 | ❌ `cannot load library 'libgobject-2.0-0'` | Needs the GTK/Pango runtime (MSYS2, hundreds of MB) or WeasyPrint's separate Windows executable | n/a | n/a | (not rendered) | BSD-3 (+ LGPL GTK) | Heavy |
+  | ReportLab 5.1 | ✅ (`pip install`, pure wheel, 9 MB) | `pip` only | 0.24–0.40 s | 9 pages, 828 KB | Good, but every layout detail is code (no HTML reuse); "of N" needs a second pass | BSD | Easy (pip wheel) |
+
+- **Recommendation:** **HTML + headless Edge** for WS-3 reports, behind a small provider interface (existing pattern) with **ReportLab as the fallback provider**. Reasons: zero install on any Windows 10/11 PC (fits PD-9 licensing and WS-9), the report is an ordinary Jinja template like the rest of the app, and it can be previewed in a browser before printing. Chrome is used if Edge is missing.
+- **Assumptions:**
+
+  | # | Assumption | Risk if wrong | How to validate | Status |
+  |---|---|---|---|---|
+  | 1 | Headless Edge prints when called by the app running as **SYSTEM** at boot (tested only as the logged-in user) | Medium: reports fail on this install | WS-3 first task: generate a report from the running app; if it fails, try `--no-sandbox`, else use the ReportLab provider | ⬜ |
+  | 2 | Edge's command-line print stays stable across Edge updates | Low | Report test in the suite (skipped if Edge absent) | ⬜ |
+  | 3 | 500+ photos stay fast and the PDF stays a sensible size (thumbnails, not working copies) | Low | WS-3 acceptance with the real inventory | ⬜ |
+
+- **Note:** in this agent's Git Bash terminal Edge returned at once with no file; from PowerShell or Python (how the app calls it) it worked every time. Not an app concern.
 - **Implementation note:** whichever wins goes behind a small provider interface, following the existing provider pattern, so it can be swapped.
 
 ### PD-8 — Simple local accounts
