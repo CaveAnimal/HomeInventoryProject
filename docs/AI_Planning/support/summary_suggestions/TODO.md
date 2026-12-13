@@ -41,7 +41,7 @@ Pillar 4 of GOAL → CONTEXT → DECISIONS → TODO. Rolling wave: Phases 0–2 
 | 3–11 | Later workstreams | coarse | — |
 | **Total (detailed)** | | **22** | **21 (95%), 1 paused** |
 
-**Next milestone:** owner approval of PD-7 (SP-3 recommends HTML + headless Edge); fix the duplicate Bonsai server (BL-008), then rerun SP-7 cleanly, then refine Phase 3 (WS-11) after SP-10. Owner actions left in [BL-008](../../backlog/BL-008-owner-actions-pending.md): move the backup key off the PC.
+**Next milestone:** owner approval of PD-7 (SP-3 recommends HTML + headless Edge); restart the PC so the duplicate-Bonsai fix takes effect (BL-008 §5; cause fixed 2026-12-13), then rerun SP-7 cleanly, then refine Phase 3 (WS-11) after SP-10. Owner actions left in [BL-008](../../backlog/BL-008-owner-actions-pending.md): move the backup key off the PC.
 
 > **2026-11-26 owner direction:** "Do what you can do with what you have. If you are waiting on me, then put it on backlog. Skip the testing for now. Finish the work!" Test-related acceptance criteria below were **not** run unless marked; the paused tasks hold them.
 
