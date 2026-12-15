@@ -18,3 +18,6 @@ outputs/home-inventory-app/test-data/fake.jpg
 
 # Test database and files (tests/conftest.py)
 outputs/home-inventory-app/test-data/
+
+# Personal Claude Code settings
+.claude/settings.local.json
