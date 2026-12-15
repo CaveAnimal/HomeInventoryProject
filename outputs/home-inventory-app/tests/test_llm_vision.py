@@ -201,7 +201,7 @@ def test_capture_page_loads_for_new_container():
 # T6 + T7: end-to-end capture -> detect -> confirm/dismiss -> persist
 # ---------------------------------------------------------------------------
 
-def test_end_to_end_mobile_capture_confirm_and_dismiss():
+def test_end_to_end_mobile_capture_confirm_and_dismiss(fake_llm):
     reset_db()
     client = TestClient(app)
 
@@ -252,7 +252,7 @@ def test_end_to_end_mobile_capture_confirm_and_dismiss():
     conn.close()
 
 
-def test_confirm_is_idempotent_and_dismissed_cannot_be_confirmed():
+def test_confirm_is_idempotent_and_dismissed_cannot_be_confirmed(fake_llm):
     reset_db()
     client = TestClient(app)
     created = client.post("/api/capture/containers", data={"room_name": "office"}).json()
@@ -280,7 +280,7 @@ def test_confirm_is_idempotent_and_dismissed_cannot_be_confirmed():
     assert client.delete(f"/api/detections/{suggestions[1]['id']}").status_code == 404
 
 
-def test_photos_endpoint_reports_vision_error_but_saves_photo(monkeypatch):
+def test_photos_endpoint_reports_vision_error_but_saves_photo(fake_llm, monkeypatch):
     reset_db()
 
     class ExplodingProvider(vision.VisionProvider):
@@ -319,7 +319,7 @@ def _write_inbox(name: str) -> Path:
     return path
 
 
-def test_import_inbox_to_new_container_with_merged_list():
+def test_import_inbox_to_new_container_with_merged_list(fake_llm):
     reset_db()
     from app.settings import IMPORT_DIR
     for leftover in IMPORT_DIR.glob("*"):

@@ -44,6 +44,7 @@ from app.repository import (
     create_box,
     latest_cost_estimate,
     list_cost_estimates_for_item,
+    record_cost_lookup_attempt,
 )
 from app.services import cost_lookup
 from app.services.cost_lookup import (
@@ -373,8 +374,9 @@ def test_budget_cap_reached_refuses_lookup_without_network_call(monkeypatch):
 
     conn = db_conn()
     box_id, item_id = make_item(conn, item_name="Widget")
-    add_cost_estimate(conn, item_id, 10.0, 0.9, "t1", "https://example.com/1")
-    add_cost_estimate(conn, item_id, 12.0, 0.9, "t2", "https://example.com/2")
+    # QW-5: the limit counts outbound attempts (successes and failures).
+    record_cost_lookup_attempt(conn)
+    record_cost_lookup_attempt(conn)
     conn.commit()
 
     monkeypatch.setattr(cost_lookup.requests, "post", fail_if_called)
@@ -470,6 +472,7 @@ def test_batch_fanout_stops_calling_provider_once_budget_exhausted_mid_batch(mon
 
     def fake_estimate(conn, item_name, category, opt_out=False):
         calls.append(item_name)
+        record_cost_lookup_attempt(conn)  # as the real lookup does (QW-5)
         return cost_lookup.CostEstimate(
             estimated_cost_usd=25.0, confidence=0.9, source_title="Src", source_url="https://example.com/x"
         )
